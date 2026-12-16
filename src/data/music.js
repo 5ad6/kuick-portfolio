@@ -37,6 +37,7 @@ export const music = [
     artist: "Johya",
     // public/music/caster.jpg に画像を配置してください
     artwork: "/music/caster.jpg",
+    audio: "/music/audio/caster.mp3",
     description: "Caster artwork",
   },
   {

@@ -1,375 +1,107 @@
-<template>
-  <div class="min-h-screen bg-slate-950 text-slate-100">
-    <!-- Header -->
-    <header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-      <div class="mx-auto max-w-5xl flex items-center justify-between px-4 py-3">
-        <router-link to="/" class="flex items-center gap-2">
-          <div class="h-8 w-8 rounded-full" style="background: linear-gradient(135deg, #30BCED, #FC5130);" />
-          <span class="text-base font-semibold tracking-wide uppercase" style="color: #FFFAFF;">
-            KEI SEKIGUCHI
-          </span>
-        </router-link>
-
-        <nav class="hidden gap-6 text-base md:flex" style="color: rgba(255, 250, 255, 0.7);">
-          <router-link to="/" class="transition hover:opacity-100" style="color: #FC5130;">Home</router-link>
-          <router-link to="/design" class="transition hover:opacity-100" style="color: rgba(255, 250, 255, 0.7);" onmouseover="this.style.color='#FC5130'" onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'">Design</router-link>
-          <router-link to="/music" class="transition hover:opacity-100" style="color: rgba(255, 250, 255, 0.7);" onmouseover="this.style.color='#FC5130'" onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'">Music</router-link>
-          <a href="#about" class="transition hover:opacity-100" style="color: rgba(255, 250, 255, 0.7);" onmouseover="this.style.color='#FC5130'" onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'">About</a>
-        </nav>
-
-        <!-- Mobile Menu Button -->
-        <button
-          @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden p-2 rounded-lg hover:bg-slate-800 transition"
-          style="color: #FFFAFF;"
-        >
-          <svg v-if="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div
-        v-if="mobileMenuOpen"
-        class="md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur"
-      >
-        <nav class="flex flex-col gap-4 px-4 py-4 text-base" style="color: rgba(255, 250, 255, 0.7);">
-          <router-link
-            to="/"
-            @click="mobileMenuOpen = false"
-            class="transition hover:opacity-100"
-            style="color: #FC5130;"
-          >
-            Home
-          </router-link>
-          <router-link
-            to="/design"
-            @click="mobileMenuOpen = false"
-            class="transition hover:opacity-100"
-            :style="{ color: 'rgba(255, 250, 255, 0.7)' }"
-            onmouseover="this.style.color='#FC5130'"
-            onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'"
-          >
-            Design
-          </router-link>
-          <router-link
-            to="/music"
-            @click="mobileMenuOpen = false"
-            class="transition hover:opacity-100"
-            :style="{ color: 'rgba(255, 250, 255, 0.7)' }"
-            onmouseover="this.style.color='#FC5130'"
-            onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'"
-          >
-            Music
-          </router-link>
-          <a
-            href="#about"
-            @click="mobileMenuOpen = false"
-            class="transition hover:opacity-100"
-            :style="{ color: 'rgba(255, 250, 255, 0.7)' }"
-            onmouseover="this.style.color='#FC5130'"
-            onmouseout="this.style.color='rgba(255, 250, 255, 0.7)'"
-          >
-            About
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <!-- Hero -->
-      <section class="border-b border-slate-800 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
-        <div class="mx-auto max-w-5xl px-4 py-16 md:py-24 space-y-12">
-          <div class="space-y-6 animate-slide-up">
-            <p class="text-base font-semibold tracking-[0.25em] uppercase animate-fade-in" style="color: #FC5130; animation-delay: 0.1s;">
-              UX/UI Designer · UX Researcher
-            </p>
-
-            <h1 class="text-3xl md:text-5xl font-semibold leading-tight animate-slide-up" style="animation-delay: 0.2s;">
-              “ユーザーの違和感”を見つけ、
-              <span
-                class="inline-block bg-clip-text text-transparent animate-gradient"
-                style="background-image: linear-gradient(135deg, #30BCED, #FC5130); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"
-              >
-                価値提案と体験設計
-              </span>
-              に落とし込む。
-            </h1>
-
-            <p class="text-base text-slate-300 leading-relaxed animate-slide-up" style="animation-delay: 0.3s;">
-              楽天モバイル基幹アプリなどのプロダクトで、
-              UXリサーチからプロトタイピング、UI設計、デザインシステム運用まで一貫して担当しました。
-              定性・定量の根拠をもとに、意思決定と改善サイクルを前に進めます。
-            </p>
-
-            <div class="flex flex-wrap gap-3 animate-slide-up" style="animation-delay: 0.4s;">
-              <router-link
-                to="/design"
-                class="inline-flex items-center gap-2 rounded-full px-5 py-2 text-base font-medium shadow-lg active:scale-95 transition-all duration-300 hover:scale-105"
-                style="background: #FC5130; color: #FFFAFF;"
-                onmouseover="this.style.background='#e04520'"
-                onmouseout="this.style.background='#FC5130'"
-              >
-                UI/UX Worksを見る
-              </router-link>
-            </div>
-          </div>
-          <!-- Profile card - 横長レイアウト -->
-          <div
-            class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl shadow-indigo-950/50 animate-scale-in"
-            style="animation-delay: 0.3s;"
-          >
-            <div class="grid md:grid-cols-[auto,1fr] gap-6 items-start">
-              <!-- 左側: プロフィール情報 -->
-              <div class="flex items-center gap-4">
-                <div class="h-16 w-16 rounded-full flex-shrink-0" style="background: linear-gradient(135deg, #30BCED, #FC5130);" />
-                <div>
-                  <p class="text-base font-semibold">Kei Sekiguchi</p>
-                  <p class="text-base text-slate-400 mt-1">Tokyo, Japan</p>
-                </div>
-              </div>
-
-              <!-- 右側: 詳細情報 -->
-              <div class="space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-base">
-                  <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-3">
-                    <p class="text-slate-400">スキル</p>
-                    <p class="text-base font-semibold mt-1">UX / UI、 UX Research</p>
-                  </div>
-                  <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-3">
-                    <p class="text-slate-400">趣味</p>
-                    <p class="text-base font-semibold mt-1">音楽制作、サッカー、読書</p>
-                  </div>
-                  <div class="rounded-2xl bg-slate-900/60 border border-slate-800 p-3">
-                    <p class="text-slate-400">言語</p>
-                    <p class="text-base font-semibold mt-1">日本語 & 英語(TOEIC 900)</p>
-                  </div>
-                </div>
-
-                <p class="text-base text-slate-300 leading-relaxed">
-                  リサーチ→課題整理→合意形成→デザイン→検証まで、プロダクトの前進に必要な一連を担います。
-                </p>
-
-                <div class="flex gap-2 text-base text-slate-300 flex-wrap">
-                  <span class="rounded-full bg-slate-800 px-3 py-1">UX Strategy</span>
-                  <span class="rounded-full bg-slate-800 px-3 py-1">Prototyping</span>
-                  <span class="rounded-full bg-slate-800 px-3 py-1">Design System</span>
-                  <span class="rounded-full bg-slate-800 px-3 py-1">User Research</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- UI/UX Works -->
-      <section id="works" class="border-b border-slate-800 bg-slate-900">
-        <div class="mx-auto max-w-5xl px-4 py-12 md:py-16 space-y-6">
-          <div class="flex items-center justify-between gap-4 flex-wrap">
-            <div class="space-y-2">
-              <h2 class="text-xl md:text-2xl font-semibold">UI/UX Works</h2>
-              <p class="text-base text-slate-400">
-                守秘に配慮しつつ、課題→プロセス→アウトプットが伝わる形で抜粋しています。
-              </p>
-            </div>
-            <router-link
-              to="/design"
-              class="inline-flex items-center gap-2 rounded-full px-5 py-2 text-base font-medium shadow-lg active:scale-95 transition-all duration-300 hover:scale-105 whitespace-nowrap"
-              style="background: #FC5130; color: #FFFAFF;"
-              onmouseover="this.style.background='#e04520'"
-              onmouseout="this.style.background='#FC5130'"
-            >
-              すべてのUI/UX Worksを見る
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </router-link>
-          </div>
-
-          <div class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-2 md:grid md:grid-cols-2 md:overflow-visible md:snap-none">
-            <router-link
-              v-for="(work, index) in displayedWorks"
-              :key="work.id"
-              :to="`/design/${work.slug}`"
-              class="group overflow-hidden rounded-2xl border bg-slate-900/70 transition-all duration-500 cursor-pointer block snap-start min-w-[260px] sm:min-w-[320px] md:min-w-0"
-              :style="`border-color: #303036;`"
-              onmouseover="this.style.borderColor='#FC5130'; this.style.transform='translateY(-8px)'; this.style.shadow='0 20px 40px rgba(252, 81, 48, 0.2)'"
-              onmouseout="this.style.borderColor='#303036'; this.style.transform='translateY(0)'; this.style.shadow='none'"
-            >
-              <div class="h-64 bg-gradient-to-br transition-transform duration-700 group-hover:scale-110" :style="getWorkVisualStyle(work)" />
-              <div class="space-y-2 p-4">
-                <p class="text-base font-medium uppercase tracking-wide" style="color: #FC5130;">
-                  {{ work.category }}
-                </p>
-
-                <h3 class="text-base font-semibold group-hover:opacity-90 transition-opacity" style="color: #FFFAFF;">
-                  {{ work.title }}
-                </h3>
-
-                <p class="text-base leading-relaxed line-clamp-3" style="color: rgba(255, 250, 255, 0.7);">
-                  {{ work.description }}
-                </p>
-
-                <div class="flex flex-wrap gap-2 pt-2">
-                  <span
-                    v-for="tag in work.tags"
-                    :key="tag"
-                    class="rounded-full px-2.5 py-1 text-base"
-                    style="background: rgba(48, 48, 54, 0.8); color: rgba(255, 250, 255, 0.8);"
-                  >
-                    {{ tag }}
-                  </span>
-                </div>
-
-                <div class="pt-3 text-base flex items-center gap-2" style="color: rgba(255, 250, 255, 0.6);">
-                  <span style="color: rgba(255, 250, 255, 0.5);">Focus:</span> 
-                  <span>{{ work.focus }}</span>
-                  <svg class="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" style="color: #FC5130;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </div>
-            </router-link>
-          </div>
-        </div>
-      </section>
-
-      <!-- About & Skills -->
-      <section id="about" class="border-b border-slate-800 bg-slate-950">
-        <div class="mx-auto max-w-5xl px-4 py-12 md:py-16 grid gap-10 md:grid-cols-[1.4fr,1fr]">
-          <div class="space-y-4">
-            <h2 class="text-xl md:text-2xl font-semibold">About</h2>
-
-            <p class="text-base text-slate-300 leading-relaxed">
-              慶應義塾大学でデザイン思考に触れたことをきっかけに、
-              サービスが生む「価値」と「体験」の関係に関心を持つようになりました。
-              以降、UXリサーチ／UX・UIデザインを軸にキャリアを形成しています。
-              現在は株式会社INNOMOにて、通信事業者向けネットワーク運用監視システムの体験設計からUI設計、プロトタイピング、デザインシステムの構築・運用まで一貫して支援しています。
-            </p>
-
-            <p class="text-base text-slate-300 leading-relaxed">
-              私の強みは、<span class="text-slate-100 font-medium">ユーザーの不便や違和感を“言語化”し、差別化の価値提案と具体的なUIに落とし込むこと</span>です。
-              要望の吸い上げに留まらず、背景・影響・優先度を整理し、関係者の合意形成を取りながら改善につなげます。
-              また、多国籍メンバーが関わる環境で、英語を用いた協業・調整を日常的に行っています。
-            </p>
-
-            <!-- Skills -->
-            <div class="pt-8">
-              <h3 class="text-lg md:text-xl font-semibold mb-4">スキル</h3>
-              <div class="grid gap-4 md:grid-cols-3">
-                <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
-                  <p class="text-base text-slate-400">Design</p>
-                  <p class="mt-2 text-base text-slate-200 leading-relaxed">
-                    UX戦略 / 情報設計 / ユーザーフロー設計 / ワイヤーフレーム作成 / UIデザイン / プロトタイピング / デザインシステム構築
-                  </p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
-                  <p class="text-base text-slate-400">Research</p>
-                  <p class="mt-2 text-base text-slate-200 leading-relaxed">
-                    ユーザーインタビュー / ユーザービリティテスト / ヒューリスティック評価 / 定性・定量調査 / Qual &amp; Quant Analysis
-                  </p>
-                </div>
-
-                <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-4">
-                  <p class="text-base text-slate-400">Tools</p>
-                  <p class="mt-2 text-base text-slate-200 leading-relaxed">
-                    Figma / Miro / Illustrator / Photoshop / Framer / Webflow  / After Effects / Premiere Pro
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-              <p class="text-base text-slate-400">Design Philosophy</p>
-              <p class="mt-2 text-base leading-relaxed text-slate-200">
-                「根拠ある意思決定」と「使われ続ける体験」を両立する。
-                リサーチとプロトタイピングで不確実性を減らし、チームが前に進める状態をつくります。
-              </p>
-            </div>
-
-            <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-              <p class="text-base text-slate-400">Strength</p>
-              <ul class="mt-2 space-y-2 text-base text-slate-200 list-disc list-inside">
-                <li>課題の構造化（背景・影響・優先度）と、合意形成の推進</li>
-                <li>定性/定量を繋げた改善サイクルの設計と運用</li>
-                <li>デザインシステム/ライブラリで速度と品質を同時に上げる</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section id="contact" class="bg-slate-950">
-        <div class="mx-auto max-w-5xl px-4 py-12 md:py-16 space-y-4">
-          <h2 class="text-xl md:text-2xl font-semibold">Contact</h2>
-
-          <p class="text-base text-slate-300 leading-relaxed">
-            お仕事のご相談があればご連絡ください。
-            目的／スケジュール／体制など、分かる範囲で添えていただけるとスムーズです。
-          </p>
-
-          <div class="flex flex-wrap gap-3 pt-2 text-base">
-            <a
-              :href="mailto"
-              class="inline-flex items-center gap-2 rounded-full px-5 py-2 font-medium active:scale-95 transition"
-              style="background: #FC5130; color: #FFFAFF;"
-              onmouseover="this.style.background='#e04520'"
-              onmouseout="this.style.background='#FC5130'"
-            >
-              メールで連絡する
-            </a>
-          </div>
-
-          <p class="text-base text-slate-500 pt-3">
-            ※ 公開に不都合な情報（実数値や内部資料）を避けた表現にしています。必要に応じて面談で補足できます。
-          </p>
-        </div>
-      </section>
-    </main>
-
-      <footer class="border-t border-slate-800 bg-slate-950">
-        <div class="mx-auto max-w-5xl px-4 py-4 text-base text-slate-500 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-        <span>© {{ new Date().getFullYear() }} Kei Sekiguchi</span>
-      </div>
-    </footer>
-  </div>
-</template>
-
 <script setup>
-import { computed, ref } from 'vue'
 import { works } from '../data/works.js'
+import { music } from '../data/music.js'
 
-const mailto = "mailto:keisekuchi18@gmail.com"
-
-const links = {
-  notions: "#",
-  linkedin: "#",
-}
-
-// 最初の4つのWorksのみ表示
-const displayedWorks = computed(() => {
-  return works.slice(0, 4)
-})
-
-// モバイルメニューの開閉状態
-const mobileMenuOpen = ref(false)
-
-const getWorkVisualStyle = (work) => {
-  if (work?.image) {
-    return {
-      backgroundImage: `url(${work.image})`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-    }
-  }
-  return work?.gradientStyle || ''
-}
+const liveTicks = works.find(work => work.slug === 'liveticks')
+const messaging = works.find(work => work.slug === 'messaging-app')
+const album = music.find(release => release.slug === 'theartofloving')
+const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
+  works.find(work => work.slug === slug),
+)
 </script>
+
+<template>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" lang="en">Design<span class="hero-accent">&amp; Sound.</span></h1>
+    <div class="hero-intro">
+      <p class="byline" lang="en">UI/UX Design &amp; Music Production</p>
+      <p class="intro-copy">プロダクトの体験を設計し、<br>音楽とアートワークをつくる。</p>
+      <RouterLink class="text-link" :to="{ name: 'home', hash: '#work' }">作品を見る <span aria-hidden="true">↓</span></RouterLink>
+    </div>
+  </section>
+
+  <section id="work" class="work" aria-labelledby="work-title">
+    <div class="section-heading">
+      <h2 id="work-title" lang="en">Selected work</h2>
+    </div>
+
+    <div class="featured-grid">
+      <article class="project">
+        <RouterLink :to="{ name: liveTicks.slug }" class="cover" :aria-label="'ケースを見る ' + liveTicks.title">
+          <img :src="liveTicks.image" :width="liveTicks.imageWidth" :height="liveTicks.imageHeight" alt="">
+          <span class="cover-action">ケースを見る <span aria-hidden="true">↗</span></span>
+        </RouterLink>
+        <div class="project-info">
+          <p class="mono project-type" lang="en">{{ liveTicks.category }}</p>
+          <h3 lang="en">{{ liveTicks.title }}</h3>
+          <p class="project-description">{{ liveTicks.description }}</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <RouterLink :to="{ name: 'release-' + album.slug }" class="cover cover-music" :aria-label="'制作クレジット ' + album.title">
+          <img src="/music/the-art-of-loving-cover.jpg" width="1060" height="1060" alt="">
+          <span class="cover-action">制作クレジット <span aria-hidden="true">↗</span></span>
+        </RouterLink>
+        <div class="project-info">
+          <p class="mono project-type" lang="en">ALBUM PRODUCTION · ARTWORK</p>
+          <h3 lang="en">{{ album.title }}</h3>
+          <p class="project-description">{{ album.artist }}のアルバム。音楽プロデュース、ビート制作、アートワークを担当。</p>
+        </div>
+      </article>
+    </div>
+
+    <article class="project project-summary">
+      <div>
+        <p class="mono project-type" lang="en">{{ messaging.category }}</p>
+        <h3>メッセージアプリの<br>AI体験</h3>
+      </div>
+      <div>
+        <p class="project-description">{{ messaging.description }}</p>
+        <RouterLink class="text-link" :to="{ name: messaging.slug }">ケースを見る <span aria-hidden="true">↗</span></RouterLink>
+      </div>
+    </article>
+
+    <section class="more-design" aria-labelledby="more-design-title">
+      <div class="section-heading">
+        <h2 id="more-design-title" lang="en">More design work</h2>
+      </div>
+      <div class="more-design-grid">
+        <article v-for="work in moreDesign" :key="work.slug" class="project">
+          <RouterLink :to="{ name: work.slug }" class="cover more-cover" :aria-label="'ケースを見る ' + work.title">
+            <img :src="work.image" :width="work.imageWidth" :height="work.imageHeight" loading="lazy" alt="">
+            <span class="cover-action">ケースを見る <span aria-hidden="true">↗</span></span>
+          </RouterLink>
+          <div class="project-info">
+            <p class="mono project-type" lang="en">{{ work.category }}</p>
+            <h3 :lang="work.language">{{ work.title }}</h3>
+            <p class="project-description">{{ work.description }}</p>
+          </div>
+        </article>
+      </div>
+      <nav aria-label="作品の一覧" class="work-index" lang="en">
+        <RouterLink :to="{ name: 'design' }">All design work <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink :to="{ name: 'design', hash: '#graphic' }">Graphic design <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink :to="{ name: 'music' }">All music <span aria-hidden="true">↗</span></RouterLink>
+      </nav>
+    </section>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="section-heading">
+      <h2 id="about-title" lang="en">About</h2>
+      <span class="mono" lang="en">TOKYO, JAPAN</span>
+    </div>
+    <div class="about-layout">
+      <img class="portrait" src="/portrait.jpg" width="547" height="660" loading="lazy" alt="kuick">
+      <div class="about-copy">
+        <p class="about-name" lang="en">kuick</p>
+        <p>東京を拠点に活動するUI/UXデザイナー、音楽プロデューサー。プロダクトでは、ユーザーの違和感をリサーチで捉え、価値提案と画面設計に落とし込みます。音楽では、ビート制作、ミックス、アートワークを手がけています。</p>
+        <div class="disciplines">
+          <div><h3 lang="en">Design</h3><p>UXリサーチ / UI・体験設計 / プロトタイピング</p></div>
+          <div><h3 lang="en">Music</h3><p>プロデュース / ビート制作 / ミックス / アートワーク</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
