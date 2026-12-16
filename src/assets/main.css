@@ -279,6 +279,6 @@ main:focus { outline: none; }
 #app:has(.player-message):has(.music-player:not([hidden])) { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 
 @media (max-width: 610px) {
-  #app:has(.music-player:not([hidden])) { padding-bottom: calc(105px + env(safe-area-inset-bottom)); }
-  #app:has(.player-message):has(.music-player:not([hidden])) { padding-bottom: calc(155px + env(safe-area-inset-bottom)); }
+  #app:has(.music-player:not([hidden])) { padding-bottom: calc(63px + env(safe-area-inset-bottom)); }
+  #app:has(.player-message):has(.music-player:not([hidden])) { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
 }

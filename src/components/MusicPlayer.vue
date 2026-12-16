@@ -70,8 +70,11 @@ watch(() => props.visible, (visible) => {
 
     <div class="wrap player-layout">
       <div class="player-track">
-        <img :src="track.artwork" width="48" height="48" alt="">
-        <div>
+        <div class="player-artwork">
+          <span class="player-record" :class="{ 'is-playing': playing }" aria-hidden="true"></span>
+          <img :src="track.artwork" width="48" height="48" alt="">
+        </div>
+        <div class="player-track-info">
           <p class="player-title">{{ track.title }}</p>
           <p class="player-artist">{{ track.artist }}</p>
         </div>
@@ -128,7 +131,41 @@ watch(() => props.visible, (visible) => {
   padding-block: 10px;
 }
 .player-track { display: flex; align-items: center; min-width: 0; gap: 11px; }
-.player-track img { flex: none; width: 48px; height: 48px; object-fit: cover; }
+.player-artwork {
+  --cover-size: 48px;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: calc(var(--cover-size) * 1.57);
+  height: var(--cover-size);
+}
+.player-artwork img {
+  position: relative;
+  z-index: 1;
+  width: var(--cover-size);
+  height: var(--cover-size);
+  object-fit: cover;
+  box-shadow: 1px 1px 3px #17171444;
+}
+.player-record {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: var(--cover-size);
+  border: 1px solid #16151a;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #171714 0 5%, transparent 6%),
+    radial-gradient(circle at 63% 45%, #f5f3eb 0 4%, transparent 5%),
+    radial-gradient(circle, var(--blue) 0 30%, transparent 31%),
+    conic-gradient(from 40deg, transparent 8%, #f5f3eb55 19%, transparent 35% 58%, #f5f3eb2f 69%, transparent 83%),
+    repeating-radial-gradient(circle, #18171b 0 2px, #37353c 2px 3px);
+  animation: record-spin 2.4s linear infinite paused;
+}
+.player-record.is-playing { animation-play-state: running; }
+@keyframes record-spin { to { transform: rotate(1turn); } }
+.player-track-info { min-width: 0; }
+.player-track-info p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .player-title { font-size: 16px; font-weight: 750; letter-spacing: -.025em; }
 .player-artist { margin-top: 2px; color: var(--muted); font-size: 13px; }
 .player-controls { display: grid; grid-template-columns: 44px minmax(36px, auto) minmax(36px, 1fr) minmax(36px, auto); align-items: center; gap: clamp(5px, 1vw, 14px); }
@@ -179,7 +216,22 @@ watch(() => props.visible, (visible) => {
 .player-message { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.55; }
 
 @media (max-width: 610px) {
-  .player-layout { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 7px 5px; }
-  .player-track img { width: 40px; height: 40px; }
+  .player-layout {
+    width: calc(100% - 24px);
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 8px;
+    min-height: 62px;
+    padding-block: 8px;
+  }
+  .player-track { max-width: min(38vw, 145px); gap: 7px; }
+  .player-artwork { --cover-size: 36px; }
+  .player-title { font-size: 13px; }
+  .player-artist { font-size: 11px; }
+  .player-controls { grid-template-columns: 44px 28px minmax(0, 1fr) 28px; gap: 4px; }
+  .player-time { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-record { animation: none; }
 }
 </style>
