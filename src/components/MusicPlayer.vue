@@ -1,12 +1,12 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps({
   tracks: { type: Array, required: true },
-  visible: { type: Boolean, required: true },
 })
 
 const audio = ref(null)
+const queue = ref(null)
 const trackIndex = ref(Math.max(0, props.tracks.findIndex(track => track.slug === 'caster')))
 const track = computed(() => props.tracks[trackIndex.value])
 const duration = ref(0)
@@ -75,13 +75,13 @@ function setTrack(index, shouldPlay) {
   if (shouldPlay) startPlayback()
 }
 
-function playTrack(slug) {
-  const index = props.tracks.findIndex(item => item.slug === slug)
-  if (index === trackIndex.value) {
-    togglePlayback()
-  } else {
+function chooseTrack(index) {
+  if (index !== trackIndex.value) {
     setTrack(index, true)
+  } else if (audio.value.paused) {
+    togglePlayback()
   }
+  queue.value.close()
 }
 
 function skip(direction) {
@@ -90,7 +90,7 @@ function skip(direction) {
 
 function onEnded() {
   syncPlayback()
-  if (props.visible) setTrack(trackIndex.value + 1, true)
+  setTrack(trackIndex.value + 1, true)
 }
 
 function seek(event) {
@@ -101,16 +101,10 @@ function seek(event) {
 onMounted(() => {
   audio.value.src = track.value.audio
 })
-
-watch(() => props.visible, (visible) => {
-  if (!visible) audio.value?.pause()
-})
-
-defineExpose({ track, playing, playTrack })
 </script>
 
 <template>
-  <section id="music-player" class="music-player" :hidden="!visible" aria-label="音楽プレイヤー" tabindex="-1">
+  <section id="music-player" class="music-player" aria-label="音楽プレイヤー" tabindex="-1">
     <audio
       ref="audio"
       preload="metadata"
@@ -125,10 +119,23 @@ defineExpose({ track, playing, playTrack })
 
     <div class="wrap player-layout">
       <div class="player-track">
-        <div class="player-artwork" :style="{ '--record-label-color': track.recordLabelColor }">
+        <button
+          type="button"
+          class="player-artwork"
+          :style="{ '--record-label-color': track.recordLabelColor }"
+          aria-label="曲一覧を開く"
+          aria-haspopup="dialog"
+          aria-controls="music-queue"
+          @click="queue.showModal()"
+        >
           <span class="player-record" :class="{ 'is-playing': playing }" aria-hidden="true"></span>
           <img :src="track.artwork" width="48" height="48" alt="">
-        </div>
+          <span class="queue-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <path d="M3 4.5h10M3 8h10M3 11.5h7" />
+            </svg>
+          </span>
+        </button>
         <div class="player-track-info" role="group" :aria-label="track.title + ' — ' + track.artist">
           <p class="player-title" :title="track.title" aria-hidden="true">{{ compactLabel(track.title) }}</p>
           <p class="player-artist" :title="track.artist" aria-hidden="true">{{ compactLabel(track.artist) }}</p>
@@ -172,6 +179,35 @@ defineExpose({ track, playing, playTrack })
 
       <p v-if="message" class="player-message" role="status">{{ message }}</p>
     </div>
+
+    <dialog id="music-queue" ref="queue" class="queue-panel" aria-labelledby="music-queue-title" @click.self="queue.close()">
+      <div class="queue-header">
+        <h2 id="music-queue-title">曲を選ぶ</h2>
+        <form method="dialog">
+          <button type="submit" class="queue-close" aria-label="曲一覧を閉じる" autofocus>×</button>
+        </form>
+      </div>
+      <ul class="queue-list">
+        <li v-for="(item, index) in tracks" :key="item.slug">
+          <button
+            type="button"
+            class="queue-track"
+            :aria-current="index === trackIndex ? 'true' : undefined"
+            @click="chooseTrack(index)"
+          >
+            <img :src="item.artwork" width="36" height="36" alt="" loading="lazy">
+            <span class="queue-description">
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.artist }}<template v-if="item.album"> · {{ item.album }}</template></small>
+            </span>
+            <span class="queue-track-icon" aria-hidden="true">
+              <span v-if="playing && index === trackIndex" class="pause-mark"></span>
+              <span v-else class="play-mark"></span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </dialog>
   </section>
 </template>
 
@@ -190,7 +226,7 @@ defineExpose({ track, playing, playTrack })
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: 8px clamp(12px, 3vw, 44px);
-  min-height: 78px;
+  min-height: calc(var(--music-player-height) - 1px);
   padding-block: 10px;
 }
 .player-track { display: flex; align-items: center; min-width: 0; gap: 11px; }
@@ -199,8 +235,16 @@ defineExpose({ track, playing, playTrack })
   position: relative;
   isolation: isolate;
   flex: none;
+  display: grid;
+  align-items: center;
+  justify-items: start;
   width: calc(var(--cover-size) * 1.57);
-  height: var(--cover-size);
+  height: max(44px, var(--cover-size));
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
 }
 .player-artwork img {
   position: relative;
@@ -215,6 +259,8 @@ defineExpose({ track, playing, playTrack })
   inset-block: 0;
   right: 0;
   width: var(--cover-size);
+  height: var(--cover-size);
+  margin-block: auto;
   border: 1px solid #16151a;
   border-radius: 50%;
   background:
@@ -298,15 +344,96 @@ defineExpose({ track, playing, playTrack })
 .player-seek:disabled::-moz-range-thumb { opacity: .4; }
 .player-message { grid-column: 1 / -1; color: var(--muted); font-size: 13px; line-height: 1.55; }
 
+.queue-icon {
+  position: absolute;
+  z-index: 2;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.queue-icon svg { width: 12px; height: 12px; }
+.player-artwork:hover .queue-icon, .player-artwork:focus-visible .queue-icon { color: white; background: var(--blue); }
+.queue-panel {
+  inset: auto auto calc(var(--music-player-clearance) + 9px) max(var(--gutter), (100% - 1376px) / 2);
+  width: min(440px, 100% - 24px);
+  max-height: min(480px, 100dvh - var(--music-player-clearance) - 24px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 26px #17171428;
+  overscroll-behavior: contain;
+}
+.queue-panel[open] { animation: queue-enter 180ms ease-out; }
+.queue-panel::backdrop { background: #17171436; }
+@keyframes queue-enter { from { opacity: 0; transform: translateY(8px); } }
+.queue-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 8px 2px 14px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper);
+}
+.queue-header h2 { font-size: 15px; }
+.queue-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: 25px/1 var(--sans);
+  cursor: pointer;
+}
+.queue-close:hover { color: var(--blue); }
+.queue-list { margin: 0; padding: 0; list-style: none; }
+.queue-list li + li { border-top: 1px solid var(--line); }
+.queue-track {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.queue-track:focus-visible { outline-offset: -3px; }
+.queue-close:focus-visible { outline-offset: -3px; }
+.queue-track:hover, .queue-track[aria-current="true"] { background: #3426dc0e; }
+.queue-track img { width: 36px; height: 36px; object-fit: cover; }
+.queue-description { display: grid; gap: 2px; }
+.queue-description strong { font-size: 14px; }
+.queue-description small { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.queue-track-icon { display: grid; place-items: center; width: 34px; height: 34px; color: var(--blue); }
+.queue-track[aria-current="true"] .queue-track-icon { color: white; background: var(--blue); border-radius: 50%; }
+
 @media (max-width: 610px) {
   .player-layout {
     width: calc(100% - 24px);
     gap: 6px 8px;
-    min-height: 62px;
     padding-block: 8px;
   }
   .player-track { max-width: clamp(122px, 37vw, 140px); gap: 7px; }
   .player-artwork { --cover-size: 36px; }
+  .queue-panel { left: 12px; }
   .player-title { font-size: 13px; }
   .player-artist { font-size: 11px; }
   .player-controls { grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
@@ -315,6 +442,6 @@ defineExpose({ track, playing, playTrack })
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-record { animation: none; }
+  .player-record, .queue-panel[open] { animation: none; }
 }
 </style>

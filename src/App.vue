@@ -1,19 +1,6 @@
 <script setup>
-import { computed, provide, ref } from 'vue'
-import { useRoute } from 'vue-router'
 import MusicPlayer from './components/MusicPlayer.vue'
 import { playableTracks } from './data/music.js'
-
-const route = useRoute()
-const player = ref(null)
-provide('musicPlayer', {
-  currentTrack: computed(() => player.value?.track),
-  playing: computed(() => player.value?.playing ?? false),
-  playTrack: slug => player.value?.playTrack(slug),
-})
-const showMusicPlayer = computed(() =>
-  route.name === 'home' || route.name === 'music' || route.path.startsWith('/music/'),
-)
 </script>
 
 <template>
@@ -53,5 +40,5 @@ const showMusicPlayer = computed(() =>
     </div>
   </footer>
 
-  <MusicPlayer ref="player" :tracks="playableTracks" :visible="showMusicPlayer" />
+  <MusicPlayer :tracks="playableTracks" />
 </template>
