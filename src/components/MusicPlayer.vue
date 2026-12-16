@@ -192,6 +192,7 @@ onMounted(() => {
           <button
             type="button"
             class="queue-track"
+            :class="{ 'is-playing': playing && index === trackIndex }"
             :aria-current="index === trackIndex ? 'true' : undefined"
             @click="chooseTrack(index)"
           >
@@ -417,13 +418,13 @@ onMounted(() => {
 }
 .queue-track:focus-visible { outline-offset: -3px; }
 .queue-close:focus-visible { outline-offset: -3px; }
-.queue-track:hover, .queue-track[aria-current="true"] { background: #3426dc0e; }
+.queue-track.is-playing { background: #3426dc0e; }
 .queue-track img { width: 36px; height: 36px; object-fit: cover; }
 .queue-description { display: grid; gap: 2px; }
 .queue-description strong { font-size: 14px; }
 .queue-description small { color: var(--muted); font-size: 11px; line-height: 1.35; }
 .queue-track-icon { display: grid; place-items: center; width: 34px; height: 34px; color: var(--blue); }
-.queue-track[aria-current="true"] .queue-track-icon { color: white; background: var(--blue); border-radius: 50%; }
+.queue-track.is-playing .queue-track-icon { color: white; background: var(--blue); border-radius: 50%; }
 
 @media (max-width: 610px) {
   .player-layout {
