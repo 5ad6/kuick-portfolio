@@ -16,6 +16,11 @@ const message = ref('')
 
 const progress = computed(() => duration.value ? (elapsed.value / duration.value) * 100 : 0)
 
+function compactLabel(label) {
+  const characters = Array.from(label)
+  return characters.length > 10 ? characters.slice(0, 9).join('') + '…' : label
+}
+
 function formatTime(seconds) {
   const total = Math.floor(seconds)
   return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
@@ -124,9 +129,9 @@ defineExpose({ track, playing, playTrack })
           <span class="player-record" :class="{ 'is-playing': playing }" aria-hidden="true"></span>
           <img :src="track.artwork" width="48" height="48" alt="">
         </div>
-        <div class="player-track-info">
-          <p class="player-title" :title="track.title">{{ track.title }}</p>
-          <p class="player-artist">{{ track.artist }}</p>
+        <div class="player-track-info" role="group" :aria-label="track.title + ' — ' + track.artist">
+          <p class="player-title" :title="track.title" aria-hidden="true">{{ compactLabel(track.title) }}</p>
+          <p class="player-artist" :title="track.artist" aria-hidden="true">{{ compactLabel(track.artist) }}</p>
         </div>
       </div>
 
@@ -182,7 +187,7 @@ defineExpose({ track, playing, playTrack })
 .music-player:focus { outline-offset: -3px; }
 .player-layout {
   display: grid;
-  grid-template-columns: minmax(130px, 1fr) minmax(220px, 3fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   gap: 8px clamp(12px, 3vw, 44px);
   min-height: 78px;
@@ -296,12 +301,11 @@ defineExpose({ track, playing, playTrack })
 @media (max-width: 610px) {
   .player-layout {
     width: calc(100% - 24px);
-    grid-template-columns: clamp(122px, 37vw, 140px) minmax(0, 1fr);
     gap: 6px 8px;
     min-height: 62px;
     padding-block: 8px;
   }
-  .player-track { gap: 7px; }
+  .player-track { max-width: clamp(122px, 37vw, 140px); gap: 7px; }
   .player-artwork { --cover-size: 36px; }
   .player-title { font-size: 13px; }
   .player-artist { font-size: 11px; }
