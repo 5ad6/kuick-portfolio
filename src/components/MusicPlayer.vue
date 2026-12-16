@@ -104,7 +104,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="music-player" class="music-player" aria-label="音楽プレイヤー" tabindex="-1">
+  <section id="music-player" class="music-player" aria-label="音楽プレイヤー">
     <audio
       ref="audio"
       preload="metadata"
@@ -221,7 +221,6 @@ onMounted(() => {
   background: var(--paper);
   border-top: 1px solid var(--ink);
 }
-.music-player:focus { outline-offset: -3px; }
 .player-layout {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -359,6 +358,8 @@ onMounted(() => {
 }
 .queue-icon svg { width: 12px; height: 12px; }
 .player-artwork:hover .queue-icon, .player-artwork:focus-visible .queue-icon { color: white; background: var(--blue); }
+.player-artwork:focus-visible { outline: none; }
+.player-artwork:focus-visible .queue-icon { outline: 2px solid var(--blue); outline-offset: 2px; }
 .queue-panel {
   inset: auto auto calc(var(--music-player-clearance) + 9px) max(var(--gutter), (100% - 1376px) / 2);
   width: min(440px, 100% - 24px);
