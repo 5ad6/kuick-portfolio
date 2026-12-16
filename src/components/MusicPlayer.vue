@@ -131,6 +131,21 @@ defineExpose({ track, playing, playTrack })
       </div>
 
       <div class="player-controls">
+        <span class="player-time" aria-hidden="true">{{ formatTime(elapsed) }}</span>
+        <input
+          class="player-seek"
+          type="range"
+          min="0"
+          :max="duration"
+          :value="elapsed"
+          step="0.1"
+          :disabled="duration === 0"
+          :style="{ '--progress': progress + '%' }"
+          :aria-valuetext="formatTime(elapsed) + ' / ' + formatTime(duration)"
+          aria-label="再生位置"
+          @input="seek"
+        >
+        <span class="player-time" aria-hidden="true">{{ duration ? formatTime(duration) : '–:–' }}</span>
         <div class="player-transport">
           <button type="button" class="player-skip" aria-label="前の曲" :disabled="trackIndex === 0" @click="skip(-1)">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zm12 0L8 12l10 7z"/></svg>
@@ -148,21 +163,6 @@ defineExpose({ track, playing, playTrack })
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM6 5l10 7-10 7z"/></svg>
           </button>
         </div>
-        <span class="player-time" aria-hidden="true">{{ formatTime(elapsed) }}</span>
-        <input
-          class="player-seek"
-          type="range"
-          min="0"
-          :max="duration"
-          :value="elapsed"
-          step="0.1"
-          :disabled="duration === 0"
-          :style="{ '--progress': progress + '%' }"
-          :aria-valuetext="formatTime(elapsed) + ' / ' + formatTime(duration)"
-          aria-label="再生位置"
-          @input="seek"
-        >
-        <span class="player-time" aria-hidden="true">{{ duration ? formatTime(duration) : '–:–' }}</span>
       </div>
 
       <p v-if="message" class="player-message" role="status">{{ message }}</p>
@@ -228,7 +228,7 @@ defineExpose({ track, playing, playTrack })
 .player-artist { margin-top: 2px; color: var(--muted); font-size: 13px; }
 .player-controls {
   display: grid;
-  grid-template-columns: max-content 36px minmax(0, 1fr) 36px;
+  grid-template-columns: 36px minmax(0, 1fr) 36px max-content;
   align-items: center;
   gap: clamp(5px, 1vw, 14px);
 }
@@ -305,7 +305,7 @@ defineExpose({ track, playing, playTrack })
   .player-artwork { --cover-size: 36px; }
   .player-title { font-size: 13px; }
   .player-artist { font-size: 11px; }
-  .player-controls { grid-template-columns: max-content minmax(0, 1fr); gap: 8px; }
+  .player-controls { grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
   .player-skip { width: 32px; }
   .player-time { display: none; }
 }
