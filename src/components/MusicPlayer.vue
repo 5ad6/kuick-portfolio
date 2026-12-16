@@ -1,12 +1,14 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 const props = defineProps({
-  track: { type: Object, required: true },
+  tracks: { type: Array, required: true },
   visible: { type: Boolean, required: true },
 })
 
 const audio = ref(null)
+const trackIndex = ref(Math.max(0, props.tracks.findIndex(track => track.slug === 'caster')))
+const track = computed(() => props.tracks[trackIndex.value])
 const duration = ref(0)
 const elapsed = ref(0)
 const playing = ref(false)
@@ -24,23 +26,66 @@ function syncTime() {
   elapsed.value = audio.value.currentTime
 }
 
-function onAudioError() {
-  message.value = '音源を読み込めませんでした。ページを再読み込みして、もう一度お試しください。'
+function syncPlayback() {
+  playing.value = !audio.value.paused && !audio.value.ended
 }
 
-async function togglePlayback() {
+function onAudioError() {
+  syncPlayback()
+  message.value = '音源を読み込めませんでした。曲を選び直してください。'
+}
+
+async function startPlayback() {
+  const media = audio.value
+  const source = media.src
+  message.value = ''
+  try {
+    await media.play()
+  } catch (error) {
+    if (error.name !== 'AbortError' && media.src === source) onAudioError()
+  }
+}
+
+function togglePlayback() {
   const media = audio.value
   if (!media.paused) {
     media.pause()
     return
   }
+  if (media.error) media.load()
+  startPlayback()
+}
 
+function setTrack(index, shouldPlay) {
+  if (!props.tracks[index]) return
+
+  const media = audio.value
+  media.pause()
+  trackIndex.value = index
+  duration.value = 0
+  elapsed.value = 0
   message.value = ''
-  try {
-    await media.play()
-  } catch (error) {
-    if (error.name !== 'AbortError') onAudioError()
+  media.src = track.value.audio
+  syncPlayback()
+  if (shouldPlay) startPlayback()
+}
+
+function playTrack(slug) {
+  const index = props.tracks.findIndex(item => item.slug === slug)
+  if (index === trackIndex.value) {
+    togglePlayback()
+  } else {
+    setTrack(index, true)
   }
+}
+
+function skip(direction) {
+  setTrack(trackIndex.value + direction, !audio.value.paused)
+}
+
+function onEnded() {
+  syncPlayback()
+  if (props.visible) setTrack(trackIndex.value + 1, true)
 }
 
 function seek(event) {
@@ -48,23 +93,28 @@ function seek(event) {
   syncTime()
 }
 
+onMounted(() => {
+  audio.value.src = track.value.audio
+})
+
 watch(() => props.visible, (visible) => {
   if (!visible) audio.value?.pause()
 })
+
+defineExpose({ track, playing, playTrack })
 </script>
 
 <template>
   <section id="music-player" class="music-player" :hidden="!visible" aria-label="音楽プレイヤー" tabindex="-1">
     <audio
       ref="audio"
-      :src="track.audio"
       preload="metadata"
       @loadedmetadata="syncTime"
       @durationchange="syncTime"
       @timeupdate="syncTime"
-      @play="playing = true"
-      @pause="playing = false"
-      @ended="playing = false"
+      @play="syncPlayback"
+      @pause="syncPlayback"
+      @ended="onEnded"
       @error="onAudioError"
     />
 
@@ -75,21 +125,29 @@ watch(() => props.visible, (visible) => {
           <img :src="track.artwork" width="48" height="48" alt="">
         </div>
         <div class="player-track-info">
-          <p class="player-title">{{ track.title }}</p>
+          <p class="player-title" :title="track.title">{{ track.title }}</p>
           <p class="player-artist">{{ track.artist }}</p>
         </div>
       </div>
 
       <div class="player-controls">
-        <button
-          type="button"
-          class="player-play"
-          :aria-label="playing ? '一時停止' : track.title + 'を再生'"
-          @click="togglePlayback"
-        >
-          <span v-if="playing" class="pause-mark" aria-hidden="true"></span>
-          <span v-else class="play-mark" aria-hidden="true"></span>
-        </button>
+        <div class="player-transport">
+          <button type="button" class="player-skip" aria-label="前の曲" :disabled="trackIndex === 0" @click="skip(-1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zm12 0L8 12l10 7z"/></svg>
+          </button>
+          <button
+            type="button"
+            class="player-play"
+            :aria-label="playing ? '一時停止' : track.title + 'を再生'"
+            @click="togglePlayback"
+          >
+            <span v-if="playing" class="pause-mark" aria-hidden="true"></span>
+            <span v-else class="play-mark" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="player-skip" aria-label="次の曲" :disabled="trackIndex === tracks.length - 1" @click="skip(1)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM6 5l10 7-10 7z"/></svg>
+          </button>
+        </div>
         <span class="player-time" aria-hidden="true">{{ formatTime(elapsed) }}</span>
         <input
           class="player-seek"
@@ -168,7 +226,27 @@ watch(() => props.visible, (visible) => {
 .player-track-info p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .player-title { font-size: 16px; font-weight: 750; letter-spacing: -.025em; }
 .player-artist { margin-top: 2px; color: var(--muted); font-size: 13px; }
-.player-controls { display: grid; grid-template-columns: 44px minmax(36px, auto) minmax(36px, 1fr) minmax(36px, auto); align-items: center; gap: clamp(5px, 1vw, 14px); }
+.player-controls {
+  display: grid;
+  grid-template-columns: max-content 36px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: clamp(5px, 1vw, 14px);
+}
+.player-transport { display: flex; align-items: center; gap: 2px; }
+.player-skip {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.player-skip svg { width: 19px; height: 19px; }
+.player-skip:disabled { opacity: .35; cursor: default; }
+.player-skip:not(:disabled):hover { color: var(--blue); }
 .player-play {
   display: grid;
   place-items: center;
@@ -218,17 +296,18 @@ watch(() => props.visible, (visible) => {
 @media (max-width: 610px) {
   .player-layout {
     width: calc(100% - 24px);
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: clamp(122px, 37vw, 140px) minmax(0, 1fr);
     gap: 6px 8px;
     min-height: 62px;
     padding-block: 8px;
   }
-  .player-track { max-width: min(38vw, 145px); gap: 7px; }
+  .player-track { gap: 7px; }
   .player-artwork { --cover-size: 36px; }
   .player-title { font-size: 13px; }
   .player-artist { font-size: 11px; }
-  .player-controls { grid-template-columns: 44px 28px minmax(0, 1fr) 28px; gap: 4px; }
-  .player-time { font-size: 10px; }
+  .player-controls { grid-template-columns: max-content minmax(0, 1fr); gap: 8px; }
+  .player-skip { width: 32px; }
+  .player-time { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

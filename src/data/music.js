@@ -7,6 +7,8 @@ export const music = [
     artist: "Johya",
     // public/music/noisy.jpg に画像を配置してください
     artwork: "/music/noisy.jpg",
+    audio: "/music/audio/noisy.mp3",
+    recordLabelColor: "#563f79",
     description: "Distressed, grunge aesthetic artwork with dark purple/blue background",
   },
   {
@@ -17,6 +19,8 @@ export const music = [
     artist: "Johya",
     // public/music/trust.jpg に画像を配置してください
     artwork: "/music/trust.jpg",
+    audio: "/music/audio/trust.mp3",
+    recordLabelColor: "#ac9e39",
     description: "Light gray textured background with golden frame portrait",
   },
   {
@@ -27,6 +31,8 @@ export const music = [
     artist: "Johya",
     // public/music/runnin.jpg に画像を配置してください
     artwork: "/music/runnin.jpg",
+    audio: "/music/audio/runnin.mp3",
+    recordLabelColor: "#6d632c",
     description: "Dark gray/black textured background with golden frame portrait",
   },
   {
@@ -49,6 +55,12 @@ export const music = [
     artist: "Takumi Kikuchi",
     // public/music/caster.jpg に画像を配置してください
     artwork: "/music/theartofloving.jpg",
+    recordLabelColor: "#8c8345",
+    tracks: [
+      { slug: "inori", title: "Inori", audio: "/music/audio/inori.mp3" },
+      { slug: "nobody-knows", title: "Nobody Knows", audio: "/music/audio/nobody-knows.mp3" },
+      { slug: "stargaze", title: "STARGAZE", audio: "/music/audio/stargaze.mp3" },
+    ],
     description: "The Art of Loving Full Produce, Artwork & Beatmake",
   },
   {
@@ -62,3 +74,16 @@ export const music = [
     description: "The Art of Loving Full Produce, Artwork & Beatmake",
   },
 ]
+
+export const playableTracks = music.flatMap(release => {
+  const tracks = release.tracks ?? (release.audio ? [release] : [])
+  return tracks.map(({ slug, title, audio }) => ({
+    slug,
+    title,
+    audio,
+    artist: release.artist,
+    artwork: release.artwork,
+    recordLabelColor: release.recordLabelColor,
+    album: release.tracks ? release.title : '',
+  }))
+})

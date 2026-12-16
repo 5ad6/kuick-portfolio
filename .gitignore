@@ -34,3 +34,6 @@ coverage
 
 # Vitest
 __screenshots__/
+
+# Source masters remain local; only MP3s are published.
+/public/music/audio/*.wav
