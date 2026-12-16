@@ -70,7 +70,7 @@ watch(() => props.visible, (visible) => {
 
     <div class="wrap player-layout">
       <div class="player-track">
-        <div class="player-artwork">
+        <div class="player-artwork" :style="{ '--record-label-color': track.recordLabelColor }">
           <span class="player-record" :class="{ 'is-playing': playing }" aria-hidden="true"></span>
           <img :src="track.artwork" width="48" height="48" alt="">
         </div>
@@ -157,7 +157,7 @@ watch(() => props.visible, (visible) => {
   background:
     radial-gradient(circle, #171714 0 5%, transparent 6%),
     radial-gradient(circle at 63% 45%, #f5f3eb 0 4%, transparent 5%),
-    radial-gradient(circle, var(--blue) 0 30%, transparent 31%),
+    radial-gradient(circle, var(--record-label-color, var(--blue)) 0 30%, transparent 31%),
     conic-gradient(from 40deg, transparent 8%, #f5f3eb55 19%, transparent 35% 58%, #f5f3eb2f 69%, transparent 83%),
     repeating-radial-gradient(circle, #18171b 0 2px, #37353c 2px 3px);
   animation: record-spin 2.4s linear infinite paused;
