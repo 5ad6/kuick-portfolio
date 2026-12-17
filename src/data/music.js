@@ -48,6 +48,16 @@ export const music = [
     description: "Caster artwork",
   },
   {
+    id: 7,
+    slug: "yogiboys",
+    category: "Beatmake",
+    title: "Yogiboys",
+    artist: "Johya & Shaun Still Cheeky",
+    artwork: "/music/yogiboys.jpg",
+    audio: "/music/audio/yogiboys.mp3",
+    recordLabelColor: "#e6b10f",
+  },
+  {
     id: 5,
     slug: "theartofloving",
     category: "Album Full Produce, Artwork & Beatmake",
