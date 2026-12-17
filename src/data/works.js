@@ -23,10 +23,10 @@ export const works = [
     description: '新規AIアシスタントにおける差別化の曖昧さを起点に、ペルソナ分析・カスタマージャーニーで価値の軸を整理。企画・経営層との合意形成を推進し、プロトタイピングとUX/UI設計で体験の骨格を構築。',
     focus: '価値提案の言語化 / 合意形成 / 体験設計',
     tags: ['UX/UI', 'Prototyping', 'Persona / CJM'],
-    image: '/uiux-design/rcs-concept-cover.jpg',
+    image: '/uiux-design/rcs-concept-magenta.jpg',
     imageWidth: 1536,
     imageHeight: 1024,
-    imageAlt: '黒いスマートフォンの周りに青紫のガラスの吹き出しが浮かぶイメージ',
+    imageAlt: '黒いスマートフォンの周りにマゼンタのガラスの吹き出しが浮かぶイメージ',
     imageCaption: 'RCSとAIのコンセプトイメージ',
   },
   {
