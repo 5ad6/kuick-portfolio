@@ -101,6 +101,7 @@ function seek(event) {
 onMounted(() => {
   audio.value.src = track.value.audio
 })
+defineExpose({ playing, track, togglePlayback })
 </script>
 
 <template>

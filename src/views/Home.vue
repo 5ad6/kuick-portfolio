@@ -1,4 +1,7 @@
 <script setup>
+import { inject } from 'vue'
+import Vinyl from '../components/Vinyl.vue'
+const deck = inject('deck')
 import { works } from '../data/works.js'
 import { music } from '../data/music.js'
 
@@ -11,17 +14,19 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
 </script>
 
 <template>
-  <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title" lang="en">Design<span class="hero-accent">&amp; Sound.</span></h1>
-    <div class="hero-intro">
-      <p class="byline" lang="en">UI/UX Design &amp; Music Production</p>
-      <p class="intro-copy">使うものから、心に残るものまで。<br>デザインと音楽で、体験をつくる。</p>
+  <section class="stage" aria-labelledby="hero-title">
+    <div class="sleeve">
+      <p class="mono edition" lang="en"><i></i> KUICK &nbsp; / &nbsp; TOKYO, JP</p>
+      <h1 id="hero-title" lang="en">Design<br><em>&amp; Sound<span>.</span></em></h1>
+      <p class="roles" lang="en">UI/UX Designer &amp; Music Producer</p>
+      <p class="tagline">デザインと音楽で、体験をつくる。</p>
     </div>
+    <Vinyl v-if="deck" :playing="deck.playing" :track="deck.track" @toggle="deck.togglePlayback()" />
   </section>
 
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="section-heading">
-      <h2 id="work-title" lang="en">Selected work</h2>
+      <h2 id="work-title" lang="en">Selected work</h2><span class="mono" lang="en">01 — 05 &nbsp; ↓</span>
     </div>
 
     <div class="featured-grid">

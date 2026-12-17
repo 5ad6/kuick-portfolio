@@ -1,8 +1,10 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, provide } from 'vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import { playableTracks } from './data/music.js'
 
+const deck = ref(null)
+provide('deck', deck)
 const menuOpen = ref(false)
 const menuToggle = ref(null)
 
@@ -68,5 +70,5 @@ function closeMenuFromKeyboard() {
     </div>
   </footer>
 
-  <MusicPlayer :tracks="playableTracks" />
+  <MusicPlayer ref="deck" :tracks="playableTracks" />
 </template>
