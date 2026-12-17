@@ -16,7 +16,6 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
     <div class="hero-intro">
       <p class="byline" lang="en">UI/UX Design &amp; Music Production</p>
       <p class="intro-copy">プロダクトの体験を設計し、<br>音楽とアートワークをつくる。</p>
-      <RouterLink class="text-link" :to="{ name: 'home', hash: '#work' }">作品を見る <span aria-hidden="true">↓</span></RouterLink>
     </div>
   </section>
 
@@ -27,44 +26,56 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
 
     <div class="featured-grid">
       <article class="project">
-        <RouterLink :to="{ name: liveTicks.slug }" class="cover" :aria-label="'ケースを見る ' + liveTicks.title">
-          <img :src="liveTicks.image" :width="liveTicks.imageWidth" :height="liveTicks.imageHeight" alt="">
-          <span class="cover-action">ケースを見る <span aria-hidden="true">↗</span></span>
+        <RouterLink :to="{ name: liveTicks.slug }" class="project-link" aria-labelledby="home-liveticks-title">
+          <div class="cover">
+            <img :src="liveTicks.image" :width="liveTicks.imageWidth" :height="liveTicks.imageHeight" alt="">
+          </div>
+          <div class="project-info">
+            <p class="mono project-type" lang="en">{{ liveTicks.category }}</p>
+            <div class="project-title-row">
+              <h3 id="home-liveticks-title" class="project-title-ja">{{ liveTicks.title }}</h3>
+              <span class="case-list-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="project-description">{{ liveTicks.description }}</p>
+          </div>
         </RouterLink>
-        <div class="project-info">
-          <p class="mono project-type" lang="en">{{ liveTicks.category }}</p>
-          <h3 class="project-title-ja">{{ liveTicks.title }}</h3>
-          <p class="project-description">{{ liveTicks.description }}</p>
-        </div>
       </article>
 
       <article class="project">
-        <RouterLink :to="{ name: 'release-' + album.slug }" class="cover cover-music" :aria-label="'制作クレジット ' + album.title">
-          <img src="/music/the-art-of-loving-cover.jpg" width="1060" height="1060" alt="">
-          <span class="cover-action">制作クレジット <span aria-hidden="true">↗</span></span>
+        <RouterLink :to="{ name: 'release-' + album.slug }" class="project-link" aria-labelledby="home-album-title">
+          <div class="cover cover-music">
+            <img src="/music/the-art-of-loving-cover.jpg" width="1060" height="1060" alt="">
+          </div>
+          <div class="project-info">
+            <p class="mono project-type" lang="en">ALBUM PRODUCTION · ARTWORK</p>
+            <div class="project-title-row">
+              <h3 id="home-album-title" lang="en">{{ album.title }}</h3>
+              <span class="case-list-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p class="project-description">{{ album.artist }}のアルバム。音楽プロデュース、ビート制作、アートワークを担当。</p>
+          </div>
         </RouterLink>
-        <div class="project-info">
-          <p class="mono project-type" lang="en">ALBUM PRODUCTION · ARTWORK</p>
-          <h3 lang="en">{{ album.title }}</h3>
-          <p class="project-description">{{ album.artist }}のアルバム。音楽プロデュース、ビート制作、アートワークを担当。</p>
-        </div>
       </article>
     </div>
 
-    <article class="project project-summary">
-      <img
-        :src="messaging.image"
-        :width="messaging.imageWidth"
-        :height="messaging.imageHeight"
-        :alt="messaging.imageAlt"
-        loading="lazy"
-      >
-      <div>
-        <p class="mono project-type" lang="en">{{ messaging.category }}</p>
-        <h3>{{ messaging.title }}</h3>
-        <p class="project-description">{{ messaging.description }}</p>
-        <RouterLink class="text-link" :to="{ name: messaging.slug }">ケースを見る <span aria-hidden="true">↗</span></RouterLink>
-      </div>
+    <article class="project">
+      <RouterLink :to="{ name: messaging.slug }" class="project-link project-summary" aria-labelledby="home-rcs-title">
+        <img
+          :src="messaging.image"
+          :width="messaging.imageWidth"
+          :height="messaging.imageHeight"
+          :alt="messaging.imageAlt"
+          loading="lazy"
+        >
+        <div>
+          <p class="mono project-type" lang="en">{{ messaging.category }}</p>
+          <div class="project-title-row">
+            <h3 id="home-rcs-title">{{ messaging.title }}</h3>
+            <span class="case-list-arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="project-description">{{ messaging.description }}</p>
+        </div>
+      </RouterLink>
     </article>
 
     <section class="more-design" aria-labelledby="more-design-title">
@@ -73,15 +84,19 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
       </div>
       <div class="more-design-grid">
         <article v-for="work in moreDesign" :key="work.slug" class="project">
-          <RouterLink :to="{ name: work.slug }" class="cover more-cover" :aria-label="'ケースを見る ' + work.title">
-            <img :src="work.image" :width="work.imageWidth" :height="work.imageHeight" loading="lazy" alt="">
-            <span class="cover-action">ケースを見る <span aria-hidden="true">↗</span></span>
+          <RouterLink :to="{ name: work.slug }" class="project-link" :aria-labelledby="'home-' + work.slug + '-title'">
+            <div class="cover more-cover">
+              <img :src="work.image" :width="work.imageWidth" :height="work.imageHeight" loading="lazy" alt="">
+            </div>
+            <div class="project-info">
+              <p class="mono project-type" lang="en">{{ work.category }}</p>
+              <div class="project-title-row">
+                <h3 :id="'home-' + work.slug + '-title'">{{ work.title }}</h3>
+                <span class="case-list-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-description">{{ work.description }}</p>
+            </div>
           </RouterLink>
-          <div class="project-info">
-            <p class="mono project-type" lang="en">{{ work.category }}</p>
-            <h3>{{ work.title }}</h3>
-            <p class="project-description">{{ work.description }}</p>
-          </div>
         </article>
       </div>
       <nav aria-label="作品の一覧" class="work-index" lang="en">
