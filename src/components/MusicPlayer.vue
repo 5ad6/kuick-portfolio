@@ -1,6 +1,16 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
+import { capture } from '../analytics.js'
+import { listening } from '../listening.js'
+const stats = listening(capture)
+function checkpoint() {
+  stats.flush('background')
+  if (!audio.value.paused && !audio.value.seeking && audio.value.readyState >= 3) stats.play(track.value.slug)
+}
+function visibility() {
+  if (document.hidden) checkpoint()
+}
 const props = defineProps({
   tracks: { type: Array, required: true },
 })
@@ -65,6 +75,7 @@ function setTrack(index, shouldPlay) {
   if (!props.tracks[index]) return
 
   const media = audio.value
+  stats.flush('skip')
   media.pause()
   trackIndex.value = index
   duration.value = 0
@@ -89,6 +100,7 @@ function skip(direction) {
 }
 
 function onEnded() {
+  stats.flush('ended')
   syncPlayback()
   setTrack(trackIndex.value + 1, true)
 }
@@ -98,7 +110,13 @@ function seek(event) {
   syncTime()
 }
 
+onUnmounted(() => {
+  window.removeEventListener('pagehide', checkpoint)
+  document.removeEventListener('visibilitychange', visibility)
+})
 onMounted(() => {
+  window.addEventListener('pagehide', checkpoint)
+  document.addEventListener('visibilitychange', visibility)
   audio.value.src = track.value.audio
 })
 defineExpose({ playing, track, togglePlayback })
@@ -113,9 +131,12 @@ defineExpose({ playing, track, togglePlayback })
       @durationchange="syncTime"
       @timeupdate="syncTime"
       @play="syncPlayback"
-      @pause="syncPlayback"
+      @playing="stats.play(track.slug)"
+      @waiting="stats.stop"
+      @seeking="stats.stop"
+      @pause="syncPlayback(); stats.flush(audio.ended ? 'ended' : 'pause')"
       @ended="onEnded"
-      @error="onAudioError"
+      @error="stats.flush('error'); onAudioError()"
     />
 
     <div class="wrap player-layout">
