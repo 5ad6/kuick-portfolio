@@ -21,7 +21,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
       <p class="mono edition" lang="en"><i></i> KUICK &nbsp; / &nbsp; TOKYO, JP</p>
       <h1 id="hero-title" lang="en">Design<br><em>&amp; Sound<span>.</span></em></h1>
       <p class="roles" lang="en">UI/UX Designer &amp; Music Producer</p>
-      <p class="tagline">デザインと音楽で、体験をつくる。</p>
+      <p class="tagline">使うものから、心に残るものまで。<br>デザインと音楽で、体験をつくる。</p>
     </div>
     <Vinyl v-if="deck" :playing="deck.playing" :track="deck.track" @toggle="capture('vinyl_clicked', { action: deck.playing ? 'pause' : 'play' }); deck.togglePlayback()" />
   </section>
