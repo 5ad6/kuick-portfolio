@@ -49,7 +49,7 @@ export const music = [
   },
   {
     id: 7,
-    slug: "yogiboys",
+    slug: "my-edison",
     category: "Beatmake",
     title: "My Edison",
     artist: "Yogiboys",
@@ -72,6 +72,15 @@ export const music = [
       { slug: "stargaze", title: "STARGAZE", audio: "/music/audio/stargaze.mp3" },
     ],
     description: "The Art of Loving Full Produce, Artwork & Beatmake",
+  },
+  {
+    id: 9,
+    slug: "life-is-mellow",
+    category: "Artwork & Beatmake",
+    title: "Life is Mellow",
+    artist: "Johya",
+    artwork: "/music/life-is-mellow.jpg",
+    credit: "アルバムのアートワーク / 「Hoodstar」のビートメイク",
   },
   {
     id: 6,

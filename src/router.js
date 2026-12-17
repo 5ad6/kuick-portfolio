@@ -41,6 +41,7 @@ const router = createRouter({
       props: { release },
       meta: { title: release.title },
     })),
+    { path: '/music/yogiboys', redirect: { name: 'release-my-edison' } },
     { path: '/design/corporate-website', redirect: { name: 'toi-lp-design' } },
     { path: '/design/design-system', redirect: { name: 'toi-lp-design' } },
     { path: '/works', redirect: { name: 'design' } },

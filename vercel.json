@@ -4,6 +4,13 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/music/yogiboys",
+      "destination": "/music/my-edison",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

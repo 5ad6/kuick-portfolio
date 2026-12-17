@@ -20,7 +20,7 @@ defineProps({
         <dl class="case-details">
           <div>
             <dt>制作クレジット</dt>
-            <dd>kuick — {{ release.category }}</dd>
+            <dd>kuick — {{ release.credit ?? release.category }}</dd>
           </div>
         </dl>
       </div>
