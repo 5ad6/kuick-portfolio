@@ -70,7 +70,7 @@ function closeMenuFromKeyboard() {
         <span>kuick</span>
         <details v-if="enabled" class="privacy" lang="ja">
           <summary lang="en">Privacy</summary>
-          <p>サイト改善のため、PostHog（米国）で閲覧ページ、参照元ドメイン、端末の種類、表示時間、音楽再生やリンク操作を計測します。タブごとの一時的なIDを使用し、画面録画は行いません。</p>
+          <p>サイト改善のため、PostHogを利用しています。</p>
           <button type="button" @click="changePreference" :disabled="!!privacySignal">{{ privacySignal ? 'ブラウザの設定で無効' : blocked() ? '計測を有効にする' : '計測を停止する' }}</button>
         </details>
         <RouterLink :to="{ path: $route.path, hash: '#top' }">Back to top <IconArrow direction="up" /></RouterLink>
