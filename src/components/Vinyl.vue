@@ -65,14 +65,14 @@ function touchMove(e) {
     return
   }
   e.preventDefault()
-  turnDisc(point)
+  turnDisc(point, e.timeStamp)
 }
 function touchEnd(e) {
   if (hand?.id !== 'touch') return
   if (dragging.value && e?.cancelable) e.preventDefault()
   finish()
 }
-function turnDisc(e) {
+function turnDisc(e, touchMs) {
   const h = hand, media = h.media
   const dx = e.clientX-h.x, dy = e.clientY-h.y
   const angle = Math.atan2(dy,dx)
@@ -82,7 +82,7 @@ function turnDisc(e) {
   offset.value += turn
   const previous = h.time
   h.time = positionAt(previous,turn,media.duration)
-  sound.move(h.time)
+  sound.move(h.time, touchMs)
   deck.value.elapsed = h.time
   const seconds = (h.time % 60).toFixed(2).padStart(5,'0')
   readout.value = (turn < 0 ? 'REV' : 'FWD') + '  /  ' + Math.floor(h.time/60) + ':' + seconds + (sound.ready ? '' : '  ·  SEEK')

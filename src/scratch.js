@@ -8,7 +8,7 @@ export function positionAt(seconds, angle, duration) {
 export function createScratch() {
   let context, node, loading, controller, url, ready = false, position = null
   async function initialize() {
-    await context.audioWorklet.addModule('/scratch-processor.js')
+    await context.audioWorklet.addModule('/scratch-processor.js?v=2')
     node = new AudioWorkletNode(context, 'kuick-scratch', {numberOfInputs:0, numberOfOutputs:1, outputChannelCount:[1]})
     node.connect(context.destination)
   }
@@ -48,7 +48,10 @@ export function createScratch() {
   return {
     prepare,
     start(seconds) { position = seconds; if (ready) node.port.postMessage({start:seconds}) },
-    move(seconds) { position = seconds; if (ready) node.port.postMessage({to:seconds}) },
+    move(seconds, touchMs) {
+      position = seconds
+      if (ready) node.port.postMessage({to:seconds, touchMs})
+    },
     stop() { position = null; node?.port.postMessage({stop:true}) },
     dispose() { controller?.abort(); node?.disconnect(); context?.close() },
     get ready() { return ready && context?.state === 'running' },
