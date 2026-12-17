@@ -1,15 +1,43 @@
 <script setup>
+import { ref } from 'vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import { playableTracks } from './data/music.js'
+
+const menuOpen = ref(false)
+const menuToggle = ref(null)
+
+function closeMenu() {
+  menuOpen.value = false
+}
+
+function closeMenuFromKeyboard() {
+  if (!menuOpen.value) return
+  closeMenu()
+  menuToggle.value?.focus()
+}
 </script>
 
 <template>
   <a class="skip-link" href="#main">本文へ移動</a>
-  <header id="top" class="site-header wrap">
-    <RouterLink :to="{ name: 'home' }" class="wordmark" aria-label="kuick — ホーム" lang="en">
+  <header id="top" class="site-header wrap" @keydown.esc="closeMenuFromKeyboard">
+    <RouterLink :to="{ name: 'home' }" class="wordmark" aria-label="kuick — ホーム" lang="en" @click="closeMenu">
       kuick<span aria-hidden="true">.</span>
     </RouterLink>
-    <nav aria-label="メインナビゲーション" lang="en">
+    <button
+      ref="menuToggle"
+      type="button"
+      class="site-menu-toggle"
+      aria-controls="site-nav"
+      :aria-expanded="menuOpen"
+      :aria-label="menuOpen ? 'メニューを閉じる' : 'メニューを開く'"
+      @click="menuOpen = !menuOpen"
+    >
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path v-if="menuOpen" d="M6 6l12 12M18 6L6 18" />
+        <path v-else d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+    <nav id="site-nav" :class="{ 'is-open': menuOpen }" aria-label="メインナビゲーション" lang="en" @click="closeMenu">
       <RouterLink :to="{ name: 'home' }">Home</RouterLink>
       <RouterLink :to="{ name: 'design' }">Design</RouterLink>
       <RouterLink :to="{ name: 'music' }">Music</RouterLink>

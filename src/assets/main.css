@@ -38,6 +38,17 @@ a { color: inherit; }
 }
 .wordmark { display: inline-flex; align-items: baseline; font-size: 31px; font-weight: 850; letter-spacing: -.07em; white-space: nowrap; text-decoration: none; }
 .wordmark span { color: var(--blue); }
+.site-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.site-menu-toggle[aria-expanded="true"] { color: var(--blue); }
 .site-header nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 47px); }
 .site-header nav a { display: inline-flex; gap: .32em; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .site-header nav a:hover,
@@ -152,10 +163,25 @@ section[id] { scroll-margin-top: 20px; }
 }
 
 @media (max-width: 610px) {
-  .site-header { min-height: 61px; }
-  .wordmark { font-size: 27px; }
-  .site-header nav { gap: clamp(11px, 3.6vw, 19px); }
-  .site-header nav a { font-size: 13px; }
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-rows: minmax(60px, auto) auto;
+    gap: 0;
+    min-height: 61px;
+  }
+  .wordmark { justify-self: start; font-size: 27px; }
+  .site-menu-toggle { display: grid; place-items: center; }
+  .site-header nav {
+    display: none;
+    grid-column: 1 / -1;
+    align-items: stretch;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .site-header nav.is-open { display: grid; }
+  .site-header nav a { min-height: 46px; }
+  .site-header nav a + a { border-top: 1px solid var(--line); }
   .hero { grid-template-columns: 1fr; gap: 26px; padding-block: 38px 28px; }
   .hero h1 { font-size: clamp(66px, 18.7vw, 110px); }
   .hero-intro { padding: 12px 0 0; max-width: 360px; }
@@ -172,18 +198,6 @@ section[id] { scroll-margin-top: 20px; }
   .portrait { width: min(56%, 230px); }
   .disciplines { grid-template-columns: 1fr; gap: 12px; }
   .footer-main { align-items: start; flex-direction: column; }
-}
-
-@media (max-width: 400px) {
-  .site-header { gap: 10px; }
-  .site-header nav { gap: clamp(8px, 2.6vw, 12px); }
-  .site-header nav a { font-size: 12px; }
-  .nav-contact span { display: none; }
-}
-
-@media (max-width: 350px) {
-  .site-header { display: grid; gap: 0; padding-top: 8px; }
-  .site-header nav { justify-content: space-between; }
 }
 
 @media (prefers-reduced-motion: reduce) {
