@@ -1,4 +1,5 @@
 <script setup>
+import IconArrow from '../components/icons/IconArrow.vue'
 import { inject } from 'vue'
 import Vinyl from '../components/Vinyl.vue'
 const deck = inject('deck')
@@ -26,7 +27,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
 
   <section id="work" class="work" aria-labelledby="work-title">
     <div class="section-heading">
-      <h2 id="work-title" lang="en">Selected work</h2><span class="mono" lang="en">01 — 05 &nbsp; ↓</span>
+      <h2 id="work-title" lang="en">Selected work</h2><span class="mono" lang="en">01 — 05 &nbsp; <IconArrow direction="down" /></span>
     </div>
 
     <div class="featured-grid">
@@ -39,7 +40,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
             <p class="mono project-type" lang="en">{{ liveTicks.category }}</p>
             <div class="project-title-row">
               <h3 id="home-liveticks-title" class="project-title-ja">{{ liveTicks.title }}</h3>
-              <span class="case-list-arrow" aria-hidden="true">↗</span>
+              <IconArrow class="case-list-arrow" />
             </div>
             <p class="project-description">{{ liveTicks.description }}</p>
           </div>
@@ -55,7 +56,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
             <p class="mono project-type" lang="en">ALBUM PRODUCTION · ARTWORK</p>
             <div class="project-title-row">
               <h3 id="home-album-title" lang="en">{{ album.title }}</h3>
-              <span class="case-list-arrow" aria-hidden="true">↗</span>
+              <IconArrow class="case-list-arrow" />
             </div>
             <p class="project-description">{{ album.artist }}のアルバム。音楽プロデュース、ビート制作、アートワークを担当。</p>
           </div>
@@ -76,7 +77,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
           <p class="mono project-type" lang="en">{{ messaging.category }}</p>
           <div class="project-title-row">
             <h3 id="home-rcs-title">{{ messaging.title }}</h3>
-            <span class="case-list-arrow" aria-hidden="true">↗</span>
+            <IconArrow class="case-list-arrow" />
           </div>
           <p class="project-description">{{ messaging.description }}</p>
         </div>
@@ -97,7 +98,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
               <p class="mono project-type" lang="en">{{ work.category }}</p>
               <div class="project-title-row">
                 <h3 :id="'home-' + work.slug + '-title'">{{ work.title }}</h3>
-                <span class="case-list-arrow" aria-hidden="true">↗</span>
+                <IconArrow class="case-list-arrow" />
               </div>
               <p class="project-description">{{ work.description }}</p>
             </div>
@@ -105,9 +106,9 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
         </article>
       </div>
       <nav aria-label="作品の一覧" class="work-index" lang="en">
-        <RouterLink :to="{ name: 'design' }">All design work <span aria-hidden="true">↗</span></RouterLink>
-        <RouterLink :to="{ name: 'design', hash: '#graphic' }">Graphic design <span aria-hidden="true">↗</span></RouterLink>
-        <RouterLink :to="{ name: 'music' }">All music <span aria-hidden="true">↗</span></RouterLink>
+        <RouterLink :to="{ name: 'design' }">All design work <IconArrow /></RouterLink>
+        <RouterLink :to="{ name: 'design', hash: '#graphic' }">Graphic design <IconArrow /></RouterLink>
+        <RouterLink :to="{ name: 'music' }">All music <IconArrow /></RouterLink>
       </nav>
     </section>
   </section>

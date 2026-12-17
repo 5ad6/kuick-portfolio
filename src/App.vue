@@ -1,4 +1,5 @@
 <script setup>
+import IconArrow from './components/icons/IconArrow.vue'
 import { ref, provide } from 'vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import { playableTracks } from './data/music.js'
@@ -45,7 +46,7 @@ function closeMenuFromKeyboard() {
       <RouterLink :to="{ name: 'music' }">Music</RouterLink>
       <RouterLink :to="{ name: 'home', hash: '#about' }" aria-current-value="location">About</RouterLink>
       <RouterLink :to="{ path: $route.path, hash: '#contact' }" aria-current-value="location" class="nav-contact">
-        Contact <span aria-hidden="true">↗</span>
+        Contact <IconArrow />
       </RouterLink>
     </nav>
   </header>
@@ -60,12 +61,12 @@ function closeMenuFromKeyboard() {
         <h2 lang="en">Let’s work.</h2>
         <div class="footer-contact">
           <p>プロダクト、音楽、アートワークのご相談。</p>
-          <a href="mailto:keisekuchi18@gmail.com">メールで相談する <span aria-hidden="true">↗</span></a>
+          <a href="mailto:keisekuchi18@gmail.com">メールで相談する <IconArrow /></a>
         </div>
       </div>
       <div class="footer-detail mono" lang="en">
         <span>kuick</span>
-        <RouterLink :to="{ path: $route.path, hash: '#top' }">Back to top <span aria-hidden="true">↑</span></RouterLink>
+        <RouterLink :to="{ path: $route.path, hash: '#top' }">Back to top <IconArrow direction="up" /></RouterLink>
       </div>
     </div>
   </footer>

@@ -1,4 +1,5 @@
 <script setup>
+import IconArrow from '../../components/icons/IconArrow.vue'
 defineProps({
   release: { type: Object, required: true },
 })
@@ -7,7 +8,7 @@ defineProps({
 <template>
   <article class="inner-page detail-page">
     <RouterLink class="text-link back-link" :to="{ name: 'music' }">
-      <span aria-hidden="true">←</span> Music一覧
+      <IconArrow direction="left" /> Music一覧
     </RouterLink>
     <div class="album-detail">
       <img :src="release.artwork" :alt="release.title + 'のジャケット'" width="600" height="600">

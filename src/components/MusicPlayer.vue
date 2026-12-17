@@ -185,7 +185,11 @@ defineExpose({ playing, track, togglePlayback })
       <div class="queue-header">
         <h2 id="music-queue-title">曲を選ぶ</h2>
         <form method="dialog">
-          <button type="submit" class="queue-close" aria-label="曲一覧を閉じる" autofocus>×</button>
+          <button type="submit" class="queue-close" aria-label="曲一覧を閉じる" autofocus>
+            <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2 2l14 14M2 16 16 2"/>
+            </svg>
+          </button>
         </form>
       </div>
       <ul class="queue-list">

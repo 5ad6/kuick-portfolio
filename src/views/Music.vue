@@ -1,4 +1,5 @@
 <script setup>
+import IconArrow from '../components/icons/IconArrow.vue'
 import { music } from '../data/music.js'
 </script>
 
@@ -20,7 +21,7 @@ import { music } from '../data/music.js'
                 <h3>{{ release.title }}</h3>
                 <p>{{ release.artist }}</p>
               </div>
-              <span class="case-list-arrow" aria-hidden="true">↗</span>
+              <IconArrow class="case-list-arrow" />
             </div>
           </RouterLink>
         </article>

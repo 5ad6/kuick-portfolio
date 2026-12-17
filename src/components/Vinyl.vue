@@ -1,16 +1,23 @@
 <script setup>
 defineProps({ playing: Boolean, track: Object })
 defineEmits(['toggle'])
+const rimTitles = ['GLINT STUDIO', 'DESIGN & SOUND', 'TOKYO JAPAN']
 </script>
 
 <template>
   <button class="vinyl" :aria-label="track.title + (playing ? ' を一時停止' : ' を再生')" @click="$emit('toggle')">
     <span class="disc" aria-hidden="true">
       <svg class="label" viewBox="0 0 200 200" :class="{ spinning: playing }">
-        <defs><path id="rim" d="M100 100m-89 0a89 89 0 1 1 178 0a89 89 0 1 1 -178 0"/></defs>
+        <defs><path id="rim" d="M55.5 22.924A89 89 0 0 1 144.5 22.924"/></defs>
         <circle cx="100" cy="100" r="99" fill="var(--orange)"/>
         <circle cx="100" cy="100" r="83" fill="none" stroke="currentColor"/>
-        <text font-size="7.4" font-weight="bold" letter-spacing="1.2"><textPath href="#rim" textLength="558">GLINT STUDIO  ✳  DESIGN &amp; SOUND  ✳  TOKYO JAPAN  ✳  GLINT STUDIO  ✳  DESIGN &amp; SOUND  ✳  TOKYO JAPAN  ✳  </textPath></text>
+        <g v-for="n in 6" :key="n" :transform="'rotate(' + (n - 1) * 60 + ' 100 100)'">
+          <text font-size="7.4" font-weight="bold" letter-spacing="1.1" text-anchor="middle">
+            <textPath href="#rim" startOffset="50%">{{ rimTitles[(n - 1) % 3] }}</textPath>
+          </text>
+          <path transform="rotate(30 100 100) translate(100 8.5)" stroke="currentColor"
+            stroke-width="1.15" d="M-3.1 0h6.2M0-3.1v6.2M-2.2-2.2l4.4 4.4M-2.2 2.2l4.4-4.4"/>
+        </g>
         <text x="98" y="79" text-anchor="middle" font-weight="900" font-size="56" letter-spacing="-4">kuick.</text>
         <text x="35" y="103" font-size="9" font-weight="bold">SIDE A</text>
         <text x="132" y="103" font-size="9" font-weight="bold">33 ⅓</text>
@@ -21,7 +28,11 @@ defineEmits(['toggle'])
         <text x="100" y="174" font-size="7" text-anchor="middle">KCK–001</text>
       </svg>
     </span>
-    <span class="listen mono"><b>{{ playing ? 'Ⅱ' : '▶' }}</b>{{ playing ? 'PAUSE' : 'PLAY' }} &nbsp;/&nbsp; {{ track.title }} — {{ track.artist }}</span>
+    <span class="listen mono"><b aria-hidden="true">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+        <path :d="playing ? 'M2 1h3v10H2zM7 1h3v10H7z' : 'M2 1l9 5-9 5z'" />
+      </svg>
+    </b>{{ playing ? 'PAUSE' : 'PLAY' }} &nbsp;/&nbsp; {{ track.title }} — {{ track.artist }}</span>
   </button>
 </template>
 

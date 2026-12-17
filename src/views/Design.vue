@@ -1,4 +1,5 @@
 <script setup>
+import IconArrow from '../components/icons/IconArrow.vue'
 import { works } from '../data/works.js'
 import { graphicDesign } from '../data/graphicDesign.js'
 </script>
@@ -20,7 +21,7 @@ import { graphicDesign } from '../data/graphicDesign.js'
             <h3>{{ work.title }}</h3>
             <p class="project-description">{{ work.description }}</p>
           </div>
-          <span class="case-list-arrow" aria-hidden="true">↗</span>
+          <IconArrow class="case-list-arrow" />
         </RouterLink>
       </div>
     </section>
