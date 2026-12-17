@@ -1,5 +1,12 @@
 <template>
   <div class="case-process">
+    <img
+      src="/uiux-design/liveticks/finaldesignimage.png"
+      alt="LiveTicksの最終デザインの画面一覧"
+      width="2880"
+      height="1801"
+      loading="lazy"
+    >
     <section class="process-section">
       <h2>課題</h2>
       <p>

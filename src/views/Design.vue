@@ -17,7 +17,7 @@ import { graphicDesign } from '../data/graphicDesign.js'
           <img v-if="work.image" :src="work.image" :width="work.imageWidth" :height="work.imageHeight" alt="">
           <div>
             <p class="mono project-type" lang="en">{{ work.category }}</p>
-            <h3 :lang="work.language">{{ work.title }}</h3>
+            <h3>{{ work.title }}</h3>
             <p class="project-description">{{ work.description }}</p>
           </div>
           <span class="case-list-arrow" aria-hidden="true">↗</span>

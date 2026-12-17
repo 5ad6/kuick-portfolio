@@ -33,7 +33,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
         </RouterLink>
         <div class="project-info">
           <p class="mono project-type" lang="en">{{ liveTicks.category }}</p>
-          <h3 lang="en">{{ liveTicks.title }}</h3>
+          <h3 class="project-title-ja">{{ liveTicks.title }}</h3>
           <p class="project-description">{{ liveTicks.description }}</p>
         </div>
       </article>
@@ -79,7 +79,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
           </RouterLink>
           <div class="project-info">
             <p class="mono project-type" lang="en">{{ work.category }}</p>
-            <h3 :lang="work.language">{{ work.title }}</h3>
+            <h3>{{ work.title }}</h3>
             <p class="project-description">{{ work.description }}</p>
           </div>
         </article>
