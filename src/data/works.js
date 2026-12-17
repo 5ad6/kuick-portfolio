@@ -1,3 +1,5 @@
+const messagingDescription = '新規AIアシスタントにおける差別化の曖昧さを起点に、ペルソナ分析・カスタマージャーニーで価値の軸を整理。企画・経営層との合意形成を推進し、プロトタイピングとUX/UI設計で体験の骨格を構築。'
+
 export const works = [
   {
     slug: 'liveticks',
@@ -17,13 +19,17 @@ export const works = [
   },
   {
     slug: 'messaging-app',
-    category: 'PRODUCT DESIGN · DESIGN SYSTEM',
-    title: 'メッセージアプリのAI体験',
-    description: '通信事業者向けアプリで、AIアシスタントの価値と使い方を設計。ユーザー調査をもとに関係者と認識を揃え、プロトタイプに落とし込みました。',
-    introduction: '通信事業者向けアプリのUI/UXデザインとデザインシステム構築。',
+    category: 'SMARTPHONE APP / RCS & AI',
+    title: 'Rich Communication ServiceアプリのUIUXデザイン/デザインシステム構築',
+    description: messagingDescription,
+    image: '/uiux-design/rcs-case-study.jpg',
+    imageWidth: 960,
+    imageHeight: 640,
+    imageAlt: 'Rich Communication Serviceと2024–2025を表示したスマートフォンのモックアップ',
     details: [
-      { label: '課題', text: '新規AIアシスタントの差別化と、ユーザーにとっての価値を明確にすること。' },
-      { label: '担当', text: 'ペルソナとカスタマージャーニーで価値の軸を整理。企画・経営層との合意形成を進め、プロトタイピングとUX/UI設計で体験を具体化しました。' },
+      { label: '概要', text: messagingDescription },
+      { label: 'Focus', text: '価値提案の言語化 / 合意形成 / 体験設計' },
+      { label: 'Tags', text: 'UX/UI · Prototyping · Persona / CJM' },
     ],
   },
   {

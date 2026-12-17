@@ -15,7 +15,7 @@ defineProps({
     <header class="page-intro">
       <p class="mono project-type" lang="en">{{ work.category }}</p>
       <h1 :lang="work.language" :class="{ 'case-title-ja': !work.language }">{{ work.title }}</h1>
-      <p>{{ work.introduction }}</p>
+      <p v-if="work.introduction">{{ work.introduction }}</p>
       <a v-if="work.url" class="text-link" :href="work.url" target="_blank" rel="noopener noreferrer">
         公開サイトを見る <span aria-hidden="true">↗</span>
       </a>

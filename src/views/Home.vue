@@ -52,11 +52,16 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
     </div>
 
     <article class="project project-summary">
+      <img
+        :src="messaging.image"
+        :width="messaging.imageWidth"
+        :height="messaging.imageHeight"
+        :alt="messaging.imageAlt"
+        loading="lazy"
+      >
       <div>
         <p class="mono project-type" lang="en">{{ messaging.category }}</p>
-        <h3>メッセージアプリの<br>AI体験</h3>
-      </div>
-      <div>
+        <h3>{{ messaging.title }}</h3>
         <p class="project-description">{{ messaging.description }}</p>
         <RouterLink class="text-link" :to="{ name: messaging.slug }">ケースを見る <span aria-hidden="true">↗</span></RouterLink>
       </div>
