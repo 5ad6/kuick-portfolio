@@ -1,3 +1,4 @@
+import { exclusionMode, excluded, preference, resumeTracking } from './exclusion.js'
 import { nextTick } from 'vue'
 
 const token = import.meta.env.VITE_POSTHOG_TOKEN
@@ -5,15 +6,14 @@ const region = import.meta.env.VITE_POSTHOG_REGION
 export const enabled = Boolean(import.meta.env.PROD && /^phc_[A-Za-z0-9_-]+$/.test(token)
   && ['us', 'eu'].includes(region)
   && ['www.keisekiguchi.com', 'keisekiguchi.com', 'kuick-portfolio.vercel.app'].includes(location.hostname))
-const preference = 'kuick-analytics-disabled'
+export const mode = enabled ? exclusionMode(window) : null
 export function blocked() {
-  try {
-    return navigator.globalPrivacyControl || navigator.doNotTrack === '1' || localStorage.getItem(preference) === '1'
-  } catch { return true }
+  return mode === 'temporary' || excluded(window)
 }
 export function changePreference() {
   try {
-    localStorage.setItem(preference, blocked() ? '0' : '1')
+    if (blocked()) resumeTracking(window)
+    else localStorage.setItem(preference, '1')
     location.reload()
   } catch { /* Storage unavailable, leave analytics off. */ }
 }

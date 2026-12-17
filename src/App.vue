@@ -1,11 +1,12 @@
 <script setup>
-import { capture, enabled, blocked, changePreference } from './analytics.js'
+import { capture, enabled, mode, blocked, changePreference } from './analytics.js'
 import IconArrow from './components/icons/IconArrow.vue'
 import { ref, provide } from 'vue'
 import MusicPlayer from './components/MusicPlayer.vue'
 import { playableTracks } from './data/music.js'
 
 const privacySignal = navigator.globalPrivacyControl || navigator.doNotTrack === '1'
+const notice = ref(mode)
 const deck = ref(null)
 provide('deck', deck)
 const menuOpen = ref(false)
@@ -24,6 +25,12 @@ function closeMenuFromKeyboard() {
 
 <template>
   <a class="skip-link" href="#main">本文へ移動</a>
+  <div v-if="notice" class="notice" role="status">
+    <span v-if="notice === 'exclude'">このブラウザからのアクセスを集計対象から外しました。</span>
+    <span v-else-if="notice === 'preview'">このタブは計測対象外です。</span>
+    <span v-else>設定を保存できなかったため、今のページだけ計測を停止しました。</span>
+    <button type="button" @click="notice = null">閉じる</button>
+  </div>
   <header id="top" class="site-header wrap" @keydown.esc="closeMenuFromKeyboard">
     <RouterLink :to="{ name: 'home' }" class="wordmark" aria-label="kuick — ホーム" lang="en" @click="closeMenu">
       kuick<span aria-hidden="true">.</span>
@@ -82,6 +89,9 @@ function closeMenuFromKeyboard() {
 </template>
 
 <style scoped>
+.notice {display:flex; align-items:center; justify-content:center; gap:16px; padding:8px 18px; background:var(--ink); color:var(--paper); font-size:13px; line-height:1.6}
+.notice button {flex:none; padding:10px; color:inherit; background:none; border:0; text-decoration:underline; cursor:pointer}
+
 .privacy {max-width: 30em; font: 12px/1.7 var(--sans); padding: 10px 0}
 .privacy summary, .privacy button {cursor: pointer}
 .privacy summary {list-style: none; font: 600 11px/24px var(--mono); letter-spacing: .065em}
