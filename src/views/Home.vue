@@ -126,7 +126,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
         <p>東京を拠点に活動するUI/UXデザイナー、音楽プロデューサー。プロダクトでは、ユーザーの違和感をリサーチで捉え、価値提案と画面設計に落とし込みます。音楽では、ビート制作、ミックス、アートワークを手がけています。</p>
         <div class="disciplines">
           <div><h3 lang="en">Design</h3><p>UXリサーチ / UI・体験設計 / プロトタイピング</p></div>
-          <div><h3 lang="en">Music</h3><p>プロデュース / ビート制作 / ミックス / アートワーク</p></div>
+          <div><h3 lang="en">Music</h3><p>プロデュース / ビート制作 / レコーディング / ミックス / マスタリング / アートワーク</p></div>
         </div>
       </div>
     </div>
