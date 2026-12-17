@@ -83,6 +83,15 @@ export const music = [
     credit: "アルバムのアートワーク / 「Hoodstar」のビートメイク",
   },
   {
+    id: 10,
+    slug: "chateau-mellow-iii",
+    category: "Beatmake",
+    title: "Château Mellow III",
+    artist: "Johya",
+    artwork: "/music/chateau-mellow-iii.webp",
+    credit: "「Key to the city (feat. DIE)」のビートメイク",
+  },
+  {
     id: 6,
     slug: "riku-to-ando",
     category: "Mixing & Mastering",
