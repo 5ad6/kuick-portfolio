@@ -69,8 +69,8 @@ function closeMenuFromKeyboard() {
       <div class="footer-detail mono" lang="en">
         <span>kuick</span>
         <details v-if="enabled" class="privacy" lang="ja">
-          <summary>アクセス解析</summary>
-          <p>サイト改善のため、PostHogで閲覧ページ、参照元ドメイン、端末の種類、表示時間、音楽再生やリンク操作を計測します。タブごとの一時的なIDを使用し、画面録画は行いません。</p>
+          <summary lang="en">Privacy</summary>
+          <p>サイト改善のため、PostHog（米国）で閲覧ページ、参照元ドメイン、端末の種類、表示時間、音楽再生やリンク操作を計測します。タブごとの一時的なIDを使用し、画面録画は行いません。</p>
           <button type="button" @click="changePreference" :disabled="!!privacySignal">{{ privacySignal ? 'ブラウザの設定で無効' : blocked() ? '計測を有効にする' : '計測を停止する' }}</button>
         </details>
         <RouterLink :to="{ path: $route.path, hash: '#top' }">Back to top <IconArrow direction="up" /></RouterLink>
@@ -84,6 +84,9 @@ function closeMenuFromKeyboard() {
 <style scoped>
 .privacy {max-width: 30em; font: 12px/1.7 var(--sans); padding: 10px 0}
 .privacy summary, .privacy button {cursor: pointer}
+.privacy summary {list-style: none; font: 600 11px/24px var(--mono); letter-spacing: .065em}
+.privacy summary::-webkit-details-marker {display: none}
+.privacy summary:hover, .privacy[open] summary {text-decoration: underline; text-underline-offset: 4px}
 .privacy button {background: none; color: inherit; text-decoration: underline; border: none; padding: 8px 0}
 .privacy[open] {min-width: 100%; order: 3}
 .footer-detail:has(.privacy[open]) {flex-wrap: wrap}
