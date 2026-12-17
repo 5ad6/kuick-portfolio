@@ -15,7 +15,7 @@ const moreDesign = ['toi-lp-design', 'network-operations'].map(slug =>
     <h1 id="hero-title" lang="en">Design<span class="hero-accent">&amp; Sound.</span></h1>
     <div class="hero-intro">
       <p class="byline" lang="en">UI/UX Design &amp; Music Production</p>
-      <p class="intro-copy">プロダクトの体験を設計し、<br>音楽とアートワークをつくる。</p>
+      <p class="intro-copy">使うものから、心に残るものまで。<br>デザインと音楽で、体験をつくる。</p>
     </div>
   </section>
 
