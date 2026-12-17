@@ -51,8 +51,8 @@ export const music = [
     id: 7,
     slug: "yogiboys",
     category: "Beatmake",
-    title: "Yogiboys",
-    artist: "Johya & Shaun Still Cheeky",
+    title: "My Edison",
+    artist: "Yogiboys",
     artwork: "/music/yogiboys.jpg",
     audio: "/music/audio/yogiboys.mp3",
     recordLabelColor: "#e6b10f",
@@ -82,6 +82,14 @@ export const music = [
     // public/music/caster.jpg に画像を配置してください
     artwork: "/music/rikutoando.jpg",
     description: "The Art of Loving Full Produce, Artwork & Beatmake",
+  },
+  {
+    id: 8,
+    slug: "hotel-bop",
+    category: "Beatmake",
+    title: "HOTEL BOP",
+    artist: "Dad Can Judge",
+    artwork: "/music/hotel-bop.png",
   },
 ]
 
