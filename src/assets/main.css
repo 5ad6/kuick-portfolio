@@ -270,7 +270,18 @@ main:focus { outline: none; }
 .album-detail .case-details > div { grid-template-columns: 1fr; gap: 4px; }
 
 @media (max-width: 610px) {
-  .case-index-link > img { width: 23%; align-self: start; margin-top: 3px; }
+  .case-index-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 14px 12px;
+  }
+  .case-index-link > img {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .case-index-link > .case-list-arrow { align-self: start; }
   .more-design-grid { grid-template-columns: 1fr; gap: 28px; }
   .graphic-gallery { columns: 2; }
   .music-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
