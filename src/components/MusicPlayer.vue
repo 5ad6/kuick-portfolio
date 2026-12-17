@@ -119,7 +119,7 @@ onMounted(() => {
   document.addEventListener('visibilitychange', visibility)
   audio.value.src = track.value.audio
 })
-defineExpose({ playing, track, togglePlayback })
+defineExpose({ playing, track, togglePlayback, audio, startPlayback, elapsed })
 </script>
 
 <template>
