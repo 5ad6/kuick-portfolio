@@ -125,7 +125,7 @@ section[id] { scroll-margin-top: 20px; }
   gap: clamp(22px, 4vw, 64px);
   margin-top: clamp(36px, 5.5vw, 80px);
   padding-block: clamp(22px, 3vw, 44px);
-  border-block: 1px solid var(--line);
+  border-block: 1px solid transparent;
 }
 .project-summary h3 { margin-top: 9px; font-size: clamp(24px, 3.4vw, 46px); line-height: 1.14; letter-spacing: -.055em; }
 .project-summary .project-description { max-width: 34em; margin-top: 10px; }
