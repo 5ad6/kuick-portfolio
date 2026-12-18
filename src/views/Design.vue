@@ -1,7 +1,7 @@
 <script setup>
 import IconArrow from '../components/icons/IconArrow.vue'
 import { works } from '../data/works.js'
-import { graphicDesign } from '../data/graphicDesign.js'
+import GraphicGallery from '../components/GraphicGallery.vue'
 </script>
 
 <template>
@@ -28,11 +28,7 @@ import { graphicDesign } from '../data/graphicDesign.js'
 
     <section id="graphic" class="gallery-section" aria-labelledby="graphic-title">
       <div class="section-heading"><h2 id="graphic-title" lang="en">Graphic design</h2></div>
-      <div class="graphic-gallery">
-        <figure v-for="item in graphicDesign" :key="item.image" class="graphic-item">
-          <img :src="item.image" :alt="item.alt" :width="item.width" :height="item.height" loading="lazy">
-        </figure>
-      </div>
+      <GraphicGallery />
     </section>
   </div>
 </template>

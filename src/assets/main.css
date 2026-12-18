@@ -232,7 +232,7 @@ main:focus { outline: none; }
 
 .gallery-section { margin-top: clamp(56px, 7vw, 103px); }
 .graphic-gallery {
-  --gallery-gap: clamp(12px, 2.4vw, 30px);
+  --gallery-gap: clamp(8px, 1.25vw, 18px);
   columns: 3;
   column-gap: var(--gallery-gap);
 }
@@ -297,7 +297,7 @@ main:focus { outline: none; }
   padding-bottom: var(--music-player-clearance);
 }
 #app:has(.player-message) { --music-player-notice: 33px; }
-body:has(.queue-panel[open]) { overflow: hidden; }
+body:has(.queue-panel[open], .art-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 610px) {
   #app { --music-player-height: 63px; }
