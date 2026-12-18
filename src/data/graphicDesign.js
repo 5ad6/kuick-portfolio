@@ -65,8 +65,8 @@ export const graphicDesign = [
   {
     title: 'Caster — Johya',
     category: 'ジャケットデザイン',
-    description: 'Johyaの楽曲のアートワーク。',
-    photography: 'セキタイガ',
+    description: 'Johyaの楽曲で、アートワークとビート制作を担当しました。',
+    photography: 'セキタイガ from pml',
     image: '/graphic-design/caster.jpg',
     alt: 'Casterのジャケット。夕暮れの道路と車のライト',
     width: 1500,
