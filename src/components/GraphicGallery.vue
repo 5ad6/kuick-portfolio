@@ -62,8 +62,9 @@ function swipe(event) {
       <div aria-live="polite" aria-atomic="true">
         <template v-if="current">
           <p class="kind">{{ current.category }}</p>
-          <h3 lang="en">{{ current.title }}</h3>
+          <h3>{{ current.title }}</h3>
           <p class="description">{{ current.description }}</p>
+          <p v-if="current.photography" class="credit"><span lang="en">Photography</span> — {{ current.photography }}</p>
         </template>
       </div>
       <div class="steps">
@@ -98,8 +99,9 @@ header b {color:var(--orange);margin:0 8px}
 .art-stage.zoomed img {cursor:zoom-out;width:150%;min-width:720px;max-width:none;max-height:none}
 .art-caption {width:min(100%,1040px);margin:18px auto 0;padding:16px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid #ffffff44}
 .kind {font-size:12px;color:#ff8258;font-weight:600}
-h3 {font-size:clamp(24px,2.5vw,36px);line-height:1.1;letter-spacing:-.045em;margin:5px 0}
+h3 {text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(24px,2.5vw,36px);line-height:1.1;letter-spacing:-.045em;margin:5px 0}
 .description {font-size:13px;line-height:1.65;color:#dddcd4}
+.credit {margin-top:10px;font-size:13px;font-weight:600;line-height:1.6}
 .steps button:last-child svg {transform:rotate(180deg)}
 @media(hover:hover){
   .graphic-item:hover img {transform:scale(1.035)}
